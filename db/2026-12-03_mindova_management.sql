@@ -364,9 +364,9 @@ begin
     pid := null;
     if g.user_id is not null then select id into pid from public.mm_participants where profile_id = g.user_id; end if;
     if pid is null then
-      insert into public.mm_participants(first_name, last_name, phone, telegram, region_id, profile_id, notes)
-      values (fn, coalesce(ln, '—'), nullif(g.phone, ''), lower(nullif(regexp_replace(coalesce(g.telegram_username, ''), '^@', ''), '')),
-              reg, g.user_id, 'Saytdagi ro‘yxatdan import qilingan')
+      insert into public.mm_participants(first_name, last_name, phone, telegram, region_id, district, profile_id, notes)
+      values (fn, coalesce(ln, '—'), case when g.phone ~ '^\+?[0-9][0-9 ()-]{6,19}$' then g.phone end, case when lower(regexp_replace(coalesce(g.telegram_username, ''), '^@', '')) ~ '^[a-z0-9_]{3,32}$' then lower(regexp_replace(g.telegram_username, '^@', '')) end,
+              reg, left(nullif(trim(coalesce(g.city, '')), ''), 80), g.user_id, 'Saytdagi ro‘yxatdan import qilingan')
       returning id into pid;
     end if;
     insert into public.mm_registrations(participant_id, event_id, reg_status, attendance, arrived_at, expected_amount, legacy_registration_id)
@@ -404,3 +404,30 @@ do $$ declare f text; begin
   execute 'revoke all on function public.mm_audit_trg() from public, anon, authenticated';
   execute 'revoke all on function public.mm_touch() from public, anon, authenticated';
 end $$;
+
+-- ---------- 14. Sinovda topilgan tuzatishlar (bazaga qo'llangan) ----------
+-- (a) Rol yo'q bo'lsa NULL emas, aniq FALSE: plpgsql IF da NULL tekshiruvdan o'tib ketmasin.
+create or replace function public.mm_is_super() returns boolean
+language sql stable security definer set search_path = public as $$ select coalesce(public.mm_role() = 'super_admin', false) $$;
+create or replace function public.mm_sees_all() returns boolean
+language sql stable security definer set search_path = public as $$ select coalesce(public.mm_role() in ('super_admin','republican'), false) $$;
+create or replace function public.mm_region_ok(r smallint) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce(public.mm_sees_all() or (r is not null and public.mm_role() = 'regional' and r = public.mm_my_region()), false) $$;
+create or replace function public.mm_event_ok(e uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce(public.mm_sees_all() or (public.mm_role() = 'event_manager'
+    and exists (select 1 from public.mm_staff_events s where s.user_id = auth.uid() and s.event_id = e)), false) $$;
+create or replace function public.mm_participant_ok(p uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce(public.mm_sees_all()
+      or exists (select 1 from public.mm_participants x where x.id = p and public.mm_region_ok(x.region_id))
+      or exists (select 1 from public.mm_registrations r where r.participant_id = p and public.mm_event_ok(r.event_id)), false) $$;
+create or replace function public.mm_can_record(p uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce(public.mm_is_super() or exists (select 1 from public.mm_participants x
+    where x.id = p and public.mm_role() = 'regional' and x.region_id = public.mm_my_region()), false) $$;
+-- mm_set_attendance ham shu tarzda: "if not coalesce(..., false) then raise" (bazadagi versiya)
+-- (b) Mindova xodimlari tadbirlarni (qoralama ham) ko'ra olsin, aks holda qatnashchilar ko'rinmaydi.
+drop policy if exists mm_events_staff_read on public.events;
+create policy mm_events_staff_read on public.events for select to authenticated using (public.mm_role() is not null);

@@ -235,8 +235,8 @@ function renderParticipants() {
   $("pAdd").hidden = !CAN.edit();
   const th = (k, t, cls) => `<th class="s ${cls || ""}" data-k="${k}">${t}</th>`;
   $("pT").innerHTML = rows.length ? `<table><thead><tr>${th("participant_code", "ID")}${th("last_name", "Ism familiya")}${th("region_id", "Hudud")}${th("event_title", "Tadbir")}${th("created_at", "Ro‘yxat sanasi")}${th("reg_status", "Ro‘yxat")}${th("attendance", "Davomat")}${money ? th("expected_amount", "Kutilgan", "r") + th("paid", "To‘langan", "r") + th("balance", "Qoldiq", "r") + th("pay_status", "To‘lov") + "<th>Usul · sana</th>" : ""}<th></th></tr></thead><tbody>${view.map((r) => `<tr>
-<td class="first" data-l="ID"><span class="num" style="color:var(--mut);font-size:.78rem">${esc(r.participant_code)}</span><span class="nm" style="display:none"></span></td>
-<td data-l="Ism familiya"><span class="nm">${esc(r.first_name)} ${esc(r.last_name)}</span><span class="sub">${esc(r.phone || "")}${r.telegram ? " · @" + esc(r.telegram) : ""}</span></td>
+<td class="first" data-l="ID"><span class="dk num" style="color:var(--mut);font-size:.78rem">${esc(r.participant_code)}</span><span class="mo"><span class="nm">${esc(r.first_name)} ${esc(r.last_name)}</span><span class="sub">${esc(r.participant_code)}${r.phone ? " · " + esc(r.phone) : ""}${r.telegram ? " · @" + esc(r.telegram) : ""}</span></span></td>
+<td class="dk-cell" data-l="Ism familiya"><span class="nm">${esc(r.first_name)} ${esc(r.last_name)}</span><span class="sub">${esc(r.phone || "")}${r.telegram ? " · @" + esc(r.telegram) : ""}</span></td>
 <td data-l="Hudud">${esc(regName(r.region_id))}${r.district ? `<span class="sub">${esc(r.district)}</span>` : ""}</td>
 <td data-l="Tadbir">${esc(r.event_title)}</td><td data-l="Ro‘yxat sanasi">${fd(r.created_at)}</td>
 <td data-l="Ro‘yxat">${pill("reg", r.reg_status)}</td><td data-l="Davomat">${pill("att", r.attendance)}${r.arrived_at ? `<span class="sub">${ft(r.arrived_at)}</span>` : ""}</td>

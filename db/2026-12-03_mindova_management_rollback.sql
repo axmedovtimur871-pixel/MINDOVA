@@ -1,5 +1,6 @@
 -- MINDOVA MANAGEMENT ni bekor qilish. DIQQAT: mm_* jadvallaridagi yozuvlar (qatnashchilar,
 -- to'lovlar, xarajatlar) ham o'chadi — avval Excel'ga eksport qiling. Mavjud sayt jadvallariga tegmaydi.
+drop policy if exists mm_events_staff_read on public.events;
 drop view if exists public.mm_reg_v;
 drop function if exists public.mm_import_event(uuid), public.mm_set_event_region(uuid,smallint), public.mm_find_users(text),
   public.mm_set_attendance(uuid,text,timestamptz,boolean,text), public.mm_reverse_payment(uuid,text),

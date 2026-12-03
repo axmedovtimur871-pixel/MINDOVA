@@ -90,8 +90,8 @@ td .nm{font-weight:600;color:var(--ink)}
 .hb{display:flex;flex-direction:column;gap:8px}
 .hb .r{display:grid;grid-template-columns:minmax(110px,180px) 1fr 54px;gap:10px;align-items:center;font-size:.82rem;cursor:default}
 .hb .r .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
-.hb .r .t{height:14px;border-radius:4px;background:#EEF0F7;overflow:hidden}
-.hb .r .f{height:100%;border-radius:0 4px 4px 0;background:var(--brand);width:0;transition:width 1s var(--ease)}
+.hb .r .t{display:block;height:14px;border-radius:4px;background:#EEF0F7;overflow:hidden}
+.hb .r .f{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--brand);width:0;transition:width 1s var(--ease)}
 .hb .r .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .hb .r:hover .f{filter:brightness(1.15)}
 .donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -140,6 +140,7 @@ td .nm{font-weight:600;color:var(--ink)}
 .note{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:#F5F7FF;border:1px solid #DDE3FF;color:#3538A8;font-size:.84rem;margin-bottom:14px}
 .note svg{flex:none;width:18px;height:18px}
 .scrim{display:none}
+.mo{display:none}
 @media(max-width:1200px){.kpis{grid-template-columns:repeat(3,1fr)}.grid3{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){
  .shell{grid-template-columns:1fr;background:none}
@@ -159,6 +160,7 @@ td .nm{font-weight:600;color:var(--ink)}
  .tw.cards td::before{content:attr(data-l);color:var(--mut);font-size:.76rem;font-weight:600;text-align:left}
  .tw.cards td.first{display:block;text-align:left;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:4px}
  .tw.cards td.first::before{display:none}
+ .tw.cards td.dk-cell,.tw.cards .dk{display:none}.tw.cards .mo{display:block}.tw.cards .mo .nm{font-size:1rem}
  .tw.cards td.acts::before{display:none}.tw.cards td.acts .rowacts{width:100%;justify-content:flex-end}
  .fg{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr 1fr}
  .mb{align-items:flex-end;padding:0}.md{border-radius:22px 22px 0 0;max-height:94vh;animation:m-sheet .4s var(--ease)}
