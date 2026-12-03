@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0A0B26">
+<title>MINDOVA Management</title>
+<link rel="icon" href="/logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/mindova.css">
+<link rel="stylesheet" href="/assets/css/mm.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/assets/js/ui.js"></script>
+</head>
+<body>
+<div id="boot"><div class="in"><img src="/logo-icon.png" alt=""><span class="m-spin"></span><span>Boshqaruv tizimi yuklanmoqda…</span></div></div>
+<div class="gate" id="gate" hidden><div class="card"><img src="/logo-icon.png" alt="" style="width:56px"><h2 style="margin:14px 0 8px">Ruxsat yo‘q</h2><p id="gateT">Bu bo‘lim faqat Mindova koordinatorlari va adminlari uchun. Agar sizga rol berilishi kerak bo‘lsa, super admin bilan bog‘laning.</p><p style="margin-top:18px"><a href="/" style="color:#A9B4FF">← Saytga qaytish</a></p></div></div>
+<div class="shell">
+<aside class="side" aria-label="Boshqaruv menyusi">
+ <div class="brand"><img src="/logo-h.png" alt="MINDOVA"></div>
+ <div class="brand-sub">MINDOVA MANAGEMENT</div>
+ <button class="nav" type="button" data-s="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Umumiy holat</button><button class="nav" type="button" data-s="participants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Qatnashchilar</button><button class="nav" type="button" data-s="attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Davomat</button><button class="nav" type="button" data-s="payments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>To‘lovlar</button><button class="nav" type="button" data-s="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Tadbirlar</button><button class="nav" type="button" data-s="regions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></svg>Hududiy hisobotlar</button><button class="nav" type="button" data-s="expenses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Xarajatlar</button><button class="nav" type="button" data-s="coordinators"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 9.3 8 10 4.6-.7 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Koordinatorlar</button><button class="nav" type="button" data-s="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>Sozlamalar</button>
+ <div class="grp">Havolalar</div>
+ <a class="nav" id="adminLink" href="/admin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Admin panel</a>
+ <a class="nav" href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>Saytni ochish</a>
+ <div class="foot"><div class="me"><span class="av" id="meAv">M</span><div><b id="meName">—</b><small id="meRole"></small></div></div></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="main">
+<header class="topbar">
+ <button class="burger" id="burger" type="button" aria-label="Menyu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <div class="ttl"><h1 id="pgT">Umumiy holat</h1><p id="pgD"></p></div><div class="sp"></div>
+ <span class="rolechip" id="role"></span>
+ <button class="btn" id="refresh" type="button" title="Yangilash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></button>
+ <button class="btn" id="out" type="button" title="Chiqish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+</header>
+<div class="content">
+
+<section class="section" id="s-overview">
+ <div class="bar"><select id="ovEv"></select><div class="sp"></div><button class="btn xl" type="button" data-x="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>EXCELGA YUKLASH</button></div>
+ <div class="kpis" id="ovK"><div class="skel m-skel"></div><div class="skel m-skel"></div><div class="skel m-skel"></div></div>
+ <div class="grid2"><div class="card"><div class="ch"><h3>Qatnashchilar hududlar bo‘yicha</h3><small>bekor qilinganlarsiz</small></div><div id="ovReg"><div class="skel m-skel"></div><div class="skel m-skel"></div><div class="skel m-skel"></div></div></div>
+ <div class="card"><div class="ch"><h3>Davomat</h3><small>kelgan / kelmagan</small></div><div id="ovAtt"></div></div></div>
+ <div class="grid2"><div class="card" id="ovPayC"><div class="ch"><h3>To‘lov holati</h3></div><div id="ovPay"></div></div>
+ <div class="card" id="ovIEC"><div class="ch"><h3>Tushum va xarajat</h3><small>tadbirlar bo‘yicha</small></div><div id="ovIE"></div></div></div>
+ <div class="card" style="margin-top:16px;padding:0;overflow:hidden"><div class="ch" style="padding:18px 20px 0"><h3>Tadbirlar samaradorligi</h3></div><div class="tw cards" id="ovPerf" style="border:0;box-shadow:none;border-radius:0"></div></div>
+</section>
+
+<section class="section" id="s-participants">
+ <div class="bar"><div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="pQ" placeholder="Ism, familiya, telefon yoki Telegram…" autocomplete="off"></div>
+  <div class="sp"></div><button class="btn pri" id="pAdd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Qatnashchi qo‘shish</button><button class="btn xl" type="button" data-x="participants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>EXCELGA YUKLASH</button></div>
+ <div class="bar filters"><select id="pReg"></select><select id="pEv"></select>
+  <select id="pAtt"><option value="">Davomat: barchasi</option><option value="pending">Kutilmoqda</option><option value="present">Keldi</option><option value="absent">Kelmadi</option></select>
+  <select id="pPay"><option value="">To‘lov: barchasi</option><option value="unpaid">To‘lanmagan</option><option value="partial">Qisman to‘langan</option><option value="full">To‘liq to‘langan</option></select>
+  <select id="pSt"><option value="">Ro‘yxat: barchasi</option><option value="registered">Ro‘yxatdan o‘tgan</option><option value="confirmed">Tasdiqlangan</option><option value="cancelled">Bekor qilingan</option></select>
+  <button class="btn" id="pClr" type="button">Tozalash</button></div>
+ <div class="tw cards" id="pT"><div class="skel m-skel"></div><div class="skel m-skel"></div><div class="skel m-skel"></div></div><div class="pager" id="pPg"></div>
+</section>
+
+<section class="section" id="s-attendance">
+ <div class="bar"><select id="aEv" style="flex:1 1 260px;max-width:420px"></select><div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="aQ" placeholder="Qatnashchini qidiring…" autocomplete="off"></div>
+  <select id="aF"><option value="">Barchasi</option><option value="pending">Kutilmoqda</option><option value="present">Keldi</option><option value="absent">Kelmadi</option></select><div class="sp"></div><button class="btn xl" type="button" data-x="attendance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>EXCELGA YUKLASH</button></div>
+ <div class="att-head" id="aK"></div><div class="card" id="aP" style="margin-bottom:14px;padding:14px 18px"></div>
+ <div class="att-list" id="aL"><div class="skel m-skel"></div><div class="skel m-skel"></div><div class="skel m-skel"></div></div>
+</section>
+
+<section class="section" id="s-payments">
+ <div class="bar filters"><select id="yEv"></select><select id="yReg"></select>
+  <select id="yPay"><option value="">To‘lov: barchasi</option><option value="unpaid">To‘lanmagan</option><option value="partial">Qisman to‘langan</option><option value="full">To‘liq to‘langan</option></select>
+  <label style="display:flex;align-items:center;gap:6px">Dan<input type="date" id="yFrom" style="margin:0;width:auto"></label><label style="display:flex;align-items:center;gap:6px">Gacha<input type="date" id="yTo" style="margin:0;width:auto"></label><div class="sp"></div><button class="btn xl" type="button" data-x="payments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>EXCELGA YUKLASH</button></div>
+ <div class="kpis" id="yK" style="grid-template-columns:repeat(4,1fr)"></div>
+ <div class="note" style="margin-top:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>To‘lov qatnashchi qatoridagi <b>«To‘lov»</b> tugmasi orqali yoziladi. Tizim to‘lovni avtomatik «qabul qilindi» deb belgilamaydi — faqat mas’ul xodim kiritgan haqiqiy to‘lovlar hisoblanadi.</span></div>
+ <h3 style="font-size:1rem;margin:6px 0 12px">Tranzaksiyalar tarixi</h3>
+ <div class="tw cards" id="yT"></div>
+</section>
+
+<section class="section" id="s-events">
+ <div class="bar"><div class="note" id="eAdmin" style="margin:0;flex:1" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Tadbir yaratish va tahrirlash — <a href="/admin#events">Admin panel → Tadbirlar</a>. Bu yerda tadbirga hudud biriktirasiz va saytda ro‘yxatdan o‘tganlarni import qilasiz.</span></div><div class="sp"></div><button class="btn xl" type="button" data-x="events"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>EXCELGA YUKLASH</button></div>
+ <div class="tw cards" id="eT"><div class="skel m-skel"></div><div class="skel m-skel"></div><div class="skel m-skel"></div></div>
+</section>
+
+<section class="section" id="s-regions">
+ <div class="bar"><button class="btn" id="rBack" type="button" hidden>← Barcha hududlar</button><div class="sp"></div><button class="btn" id="rPrint" type="button">PDF / chop etish</button><button class="btn xl" type="button" data-x="regions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>EXCELGA YUKLASH</button></div>
+ <div class="regs" id="rGrid"></div>
+ <div id="rDet" hidden><h2 id="rTitle" style="font-size:1.4rem;margin-bottom:14px"></h2><div class="stat" id="rStats"></div>
+  <div class="grid3"><div class="card"><div class="ch"><h3>Tadbirlar bo‘yicha</h3></div><div id="rEv"></div></div><div class="card"><div class="ch"><h3>Davomat</h3></div><div id="rAtt"></div></div><div class="card"><div class="ch"><h3>To‘lov holati</h3></div><div id="rPay"></div></div></div></div>
+</section>
+
+<section class="section" id="s-expenses">
+ <div class="bar filters"><select id="xEv"></select><select id="xCat"><option value="">Toifa: barchasi</option><option value="venue">Joy ijarasi</option><option value="coffee">Coffee break</option><option value="certificates">Sertifikatlar</option><option value="gifts">Sovg‘alar</option><option value="tech">Texnik jihozlar</option><option value="ads">Reklama</option><option value="other">Boshqa</option></select>
+  <label style="display:flex;align-items:center;gap:6px">Dan<input type="date" id="xFrom" style="margin:0;width:auto"></label><label style="display:flex;align-items:center;gap:6px">Gacha<input type="date" id="xTo" style="margin:0;width:auto"></label>
+  <div class="sp"></div><button class="btn pri" id="xAdd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Xarajat qo‘shish</button><button class="btn xl" type="button" data-x="expenses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>EXCELGA YUKLASH</button></div>
+ <div class="kpis" id="xK" style="grid-template-columns:repeat(3,1fr)"></div>
+ <div class="grid2" style="grid-template-columns:1fr 2fr"><div class="card"><div class="ch"><h3>Toifalar bo‘yicha</h3></div><div id="xCatC"></div></div><div class="tw cards" id="xT"></div></div>
+</section>
+
+<section class="section" id="s-coordinators">
+ <div class="bar"><div class="sp"></div><button class="btn pri" id="cAdd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Koordinator qo‘shish</button></div>
+ <div class="tw cards" id="cT"></div>
+</section>
+
+<section class="section" id="s-settings">
+ <div class="grid2" style="margin-top:0">
+  <div class="card"><div class="ch"><h3>Saytdan import</h3><small>takrorlanmaydi</small></div><p style="color:var(--mut);font-size:.86rem;margin:0 0 8px">Saytda tadbirga ro‘yxatdan o‘tgan foydalanuvchilarni qatnashchilar bazasiga qo‘shadi. Saytdagi yozuvlar o‘zgarmaydi.</p><div id="stImp"></div></div>
+  <div class="card"><div id="stAmtW"><div class="ch"><h3>Standart kutilgan to‘lov</h3></div><div style="display:flex;gap:10px"><input type="number" id="stAmt" min="0" step="1000" inputmode="numeric"><button class="btn pri" id="stAmtS" type="button">Saqlash</button></div><p style="color:var(--mut);font-size:.82rem">Yangi qatnashchi qo‘shilganda avtomatik qo‘yiladi (tadbir narxi bo‘lmasa).</p></div>
+   <div class="ch" style="margin-top:18px"><h3>Rollar</h3></div><div style="font-size:.86rem;color:var(--ink2);line-height:1.7"><b>Super admin</b> — to‘liq huquq, koordinatorlar va sozlamalar.<br><b>Respublika koordinatori</b> — butun mamlakat bo‘yicha ko‘rish (o‘zgartirmasdan).<br><b>Hududiy koordinator</b> — faqat o‘z hududi: qatnashchilar, davomat, to‘lov, xarajat.<br><b>Tadbir menejeri</b> — biriktirilgan tadbirlar va davomat.<br><span style="color:var(--mut)">Ruxsatlar bazada tekshiriladi: manzil yoki so‘rovni o‘zgartirib boshqa hudud ma’lumotini olib bo‘lmaydi.</span></div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="ch"><h3>Audit jurnali</h3><small>so‘nggi 100 ta muhim o‘zgarish</small></div><div id="stAud"><div class="skel m-skel"></div><div class="skel m-skel"></div><div class="skel m-skel"></div></div></div>
+</section>
+
+</div></div></div>
+<div class="mb" id="mb"></div>
+<div class="tip" id="tip"></div>
+<script src="/assets/js/mm.js"></script>
+</body>
+</html>

@@ -17,6 +17,8 @@ const send = (file) => (req, res) =>
 
 app.get('/', send('index.html'));
 app.get('/admin', send('admin.html'));
+app.get('/boshqaruv', send('boshqaruv.html'));
+app.get('/boshqaruv.html', send('boshqaruv.html'));
 app.get('/kabinet', send('dashboard.html'));
 app.get('/verify', send('verify.html'));
 app.get('/scan', send('scan.html'));
